@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chi Tiết Sản Phẩm - TLB Badminton</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+ 
+</head>
+<body>
+  <div class="top-bar">
+    <span>MIỄN PHÍ CÔNG ĐAN VỢT & TẶNG QUẤN CÁN, CƯỚC ĐAN KHI MUA VỢT TẠI CỬA HÀNG</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">TLB<span>BADMINTON</span></a>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <a href="index.html" class="cart-btn" style="text-decoration:none; background:#1e293b;">← Trang chủ</a>
+        <a href="checkout.html" class="cart-btn" style="text-decoration:none;">🛒 Giỏ hàng / Thanh toán</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pd-wrapper">
+    <!-- Thông tin sản phẩm & chọn SKU -->
+    <section id="pd-container" class="pd-main-box">
+      <p>Đang tải thông tin chi tiết sản phẩm...</p>
+    </section>
+
+    <!-- Đánh giá sản phẩm -->
+    <section class="review-box">
+      <h3 style="font-size:18px; font-weight:800; margin-bottom:14px;">⭐ ĐÁNH GIÁ & NHẬN XÉT TỪ KHÁCH HÀNG</h3>
+
+      <form id="review-form" onsubmit="submitProductReview(event)" style="background:#f8fafc; padding:16px; border-radius:10px; border:1px solid var(--border); margin-bottom:20px;">
+        <div style="font-size:13px; font-weight:700; margin-bottom:6px;">Chọn số sao đánh giá của bạn:</div>
+        <div class="star-picker" id="star-picker">
+          <button type="button" class="star-btn active" onclick="setRating(1)">★</button>
+          <button type="button" class="star-btn active" onclick="setRating(2)">★</button>
+          <button type="button" class="star-btn active" onclick="setRating(3)">★</button>
+          <button type="button" class="star-btn active" onclick="setRating(4)">★</button>
+          <button type="button" class="star-btn active" onclick="setRating(5)">★</button>
+        </div>
+        <textarea id="review-comment" rows="3" placeholder="Chia sẻ cảm nhận thực tế của bạn về sản phẩm (độ đầm đầu, độ êm, chất lượng hoàn thiện)..." required class="auth-input" style="font-family:inherit; resize:vertical;"></textarea>
+        <button type="submit" class="checkout-btn" style="width:auto; padding:10px 22px;">Gửi đánh giá</button>
+      </form>
+
+      <div id="review-list">
+        <p style="color:var(--text-muted); font-size:14px;">Đang tải đánh giá...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="product.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kết quả tìm kiếm - TLB Badminton</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <span>MIỄN PHÍ CÔNG ĐAN VỢT & TẶNG QUẤN CÁN, CƯỚC ĐAN KHI MUA VỢT TẠI CỬA HÀNG</span>
+  </div>
+
+  <!-- Main Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left" style="display:flex; align-items:center; gap:12px;">
+        <button class="menu-toggle-btn" onclick="toggleCategoryMenu()" aria-label="Mở danh mục">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <a href="index.html" class="logo">TLB<span>BADMINTON</span></a>
+      </div>
+
+      <form class="search-box" onsubmit="goToSearchPage(event)">
+        <input type="text" id="search-input" placeholder="Tìm vợt Yonex, giày cầu lông, mã SKU..." />
+        <button type="submit">Tìm kiếm</button>
+      </form>
+
+      <div class="header-actions" style="display:flex; align-items:center; gap:10px;">
+        <button id="auth-nav-btn" class="cart-btn" style="background:#334155;" onclick="handleAuthButtonClick()">
+          👤 Đăng nhập
+        </button>
+        <button class="cart-btn" onclick="openUserCart()">
+          🛒 Giỏ hàng (<span id="cart-count">0</span>)
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Navigation Bar -->
+    <nav class="nav-bar">
+      <div class="container nav-list">
+        <a href="index.html" class="nav-item" style="text-decoration:none">← Về trang chủ</a>
+        <a href="search.html?q=Vợt" class="nav-item" style="text-decoration:none">Vợt cầu lông</a>
+        <a href="search.html?q=Giày" class="nav-item" style="text-decoration:none">Giày cầu lông</a>
+        <a href="search.html?q=Cước" class="nav-item" style="text-decoration:none">Cước & Quấn cán</a>
+        <a href="search.html?q=Balo" class="nav-item" style="text-decoration:none">Balo & Túi vợt</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Search Results Section -->
+  <main class="container main-section" style="margin-top: 32px;">
+    <div class="section-header">
+      <h2 id="search-heading">KẾT QUẢ TÌM KIẾM</h2>
+      <span id="product-summary" class="section-sub">Đang tìm kiếm...</span>
+    </div>
+    <div id="product-list" class="product-grid"></div>
+  </main>
+
+  <!-- Category Sidebar Drawer -->
+  <div id="category-backdrop" class="drawer-backdrop hidden" onclick="toggleCategoryMenu()"></div>
+  <aside id="category-drawer" class="category-drawer hidden">
+    <div class="drawer-header">
+      <h3>DANH MỤC SẢN PHẨM</h3>
+      <button class="close-btn" onclick="toggleCategoryMenu()">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="menu-group-title">LOẠI SẢN PHẨM</div>
+      <a href="search.html?q=Vợt" class="menu-link">🏸 Vợt cầu lông</a>
+      <a href="search.html?q=Giày" class="menu-link">👟 Giày cầu lông</a>
+      <a href="search.html?q=Cước" class="menu-link">🧵 Dây cước đan vợt</a>
+      <a href="search.html?q=Quấn cán" class="menu-link">🩹 Quấn cán & Phụ kiện</a>
+      <a href="search.html?q=Balo" class="menu-link">🎒 Balo & Túi đựng vợt</a>
+      <a href="search.html?q=Áo" class="menu-link">👕 Áo & Quần cầu lông</a>
+
+      <div class="menu-group-title" style="margin-top:18px;">THƯƠNG HIỆU NỔI BẬT</div>
+      <a href="search.html?q=Yonex" class="menu-link">Yonex</a>
+      <a href="search.html?q=Li-Ning" class="menu-link">Li-Ning</a>
+      <a href="search.html?q=Victor" class="menu-link">Victor</a>
+      <a href="search.html?q=Mizuno" class="menu-link">Mizuno</a>
+      <a href="search.html?q=Kamito" class="menu-link">Kamito</a>
+
+      <div class="menu-group-title" style="margin-top:20px;">LỌC THEO MỨC GIÁ</div>
+      <div class="price-filter-box">
+        <div class="price-filter-labels">
+          <span>0 ₫</span>
+          <strong id="drawer-price-val">10.000.000 ₫</strong>
+        </div>
+        <input
+          type="range"
+          id="drawer-price-range"
+          min="100000"
+          max="10000000"
+          step="100000"
+          value="10000000"
+          oninput="updateDrawerPriceLabel(this.value)"
+        />
+        <button type="button" class="apply-price-btn" onclick="applyPriceFilter()">
+          Áp dụng mức giá này
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Auth Modal (Đăng nhập / Đăng ký) -->
+  <div id="auth-modal" class="drawer-backdrop hidden" style="display:none; align-items:center; justify-content:center; z-index:110;">
+    <div class="auth-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 id="auth-modal-title" style="margin:0;">ĐĂNG NHẬP TÀI KHOẢN</h3>
+        <button class="close-btn" style="color:#0f172a; font-size:18px;" onclick="closeAuthModal()">✕</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" id="tab-login" class="auth-tab active" onclick="switchAuthTab('login')">Đăng nhập</button>
+        <button type="button" id="tab-register" class="auth-tab" onclick="switchAuthTab('register')">Đăng ký</button>
+      </div>
+
+      <!-- Form Đăng nhập -->
+      <form id="login-form" onsubmit="submitLogin(event)">
+        <input type="text" id="login-email" placeholder="Email hoặc Số điện thoại" required class="auth-input" />
+        <input type="password" id="login-password" placeholder="Mật khẩu" required class="auth-input" />
+        <button type="submit" class="checkout-btn">Đăng nhập ngay</button>
+      </form>
+
+      <!-- Form Đăng ký -->
+      <form id="register-form" class="hidden" onsubmit="submitRegister(event)">
+        <input type="text" id="reg-name" placeholder="Họ và tên (VD: Trần Văn Bình)" required class="auth-input" />
+        <input type="email" id="reg-email" placeholder="Email đăng ký" required class="auth-input" />
+        <input type="tel" id="reg-phone" placeholder="Số điện thoại" class="auth-input" />
+        <input type="password" id="reg-password" placeholder="Tạo mật khẩu" required class="auth-input" />
+        <button type="submit" class="checkout-btn">Tạo tài khoản</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Slide-out Cart Drawer -->
+  <div id="cart-drawer" class="cart-drawer hidden">
+    <div class="cart-header">
+      <h3>Giỏ hàng của bạn</h3>
+      <button class="close-btn" onclick="toggleCart()">✕</button>
+    </div>
+    <div id="cart-items" class="cart-body"></div>
+    <div class="cart-footer">
+      <div class="total-row">
+        <span>Tạm tính:</span>
+        <strong id="cart-total">0 ₫</strong>
+      </div>
+      <button class="checkout-btn" onclick="checkoutOrder()">Tiến hành đặt hàng (COD)</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>TLB BADMINTON</h4>
+        <p>Hệ thống cửa hàng dụng cụ cầu lông chính hãng. Cam kết chất lượng, bảo hành khung vợt theo tiêu chuẩn nhà sản xuất.</p>
+      </div>
+      <div>
+        <h4>HỖ TRỢ KHÁCH HÀNG</h4>
+        <p>Chính sách bảo hành & đổi trả</p>
+        <p>Hướng dẫn chọn thông số vợt (3U / 4U)</p>
+      </div>
+      <div>
+        <h4>LIÊN HỆ</h4>
+        <p>Địa chỉ: Ninh Kiều, TP. Cần Thơ</p>
+        <p>Giờ mở cửa: 08:00 – 21:00 hằng ngày</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

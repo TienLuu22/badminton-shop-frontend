@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thanh Toán Đơn Hàng - TLB Badminton</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  
+</head>
+<body>
+  <div class="top-bar">
+    <span>MIỄN PHÍ CÔNG ĐAN VỢT & TẶNG QUẤN CÁN, CƯỚC ĐAN KHI MUA VỢT TẠI CỬA HÀNG</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">TLB<span>BADMINTON</span></a>
+      <a href="index.html" class="cart-btn" style="text-decoration:none; background:#1e293b;">← Tiếp tục mua sắm</a>
+    </div>
+  </header>
+
+  <main class="container checkout-layout">
+    <!-- CỘT TRÁI: DANH SÁCH HÀNG HÓA -->
+    <section class="checkout-box">
+      <h2>🛒 DANH SÁCH HÀNG HÓA ĐẶT MUA</h2>
+      <div id="co-items-list">
+        <p>Đang tải danh sách sản phẩm trong giỏ hàng...</p>
+      </div>
+    </section>
+
+    <!-- CỘT PHẢI: THÔNG TIN ĐẶT HÀNG & THANH TOÁN -->
+    <section class="checkout-box">
+      <h2>📦 THÔNG TIN GIAO HÀNG & THANH TOÁN</h2>
+      <form id="page-checkout-form" onsubmit="confirmOrderFromPage(event)">
+        <label class="form-label">Tên người nhận *</label>
+        <input type="text" id="co-name" placeholder="Nhập họ tên người nhận" required class="auth-input" />
+
+        <label class="form-label">Số điện thoại nhận hàng *</label>
+        <input type="tel" id="co-phone" placeholder="Nhập số điện thoại liên hệ" required class="auth-input" />
+
+        <label class="form-label">Khu vực giao hàng *</label>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <input type="text" id="co-province" placeholder="Tỉnh / Thành phố" required class="auth-input" />
+          <input type="text" id="co-district" placeholder="Quận / Huyện" required class="auth-input" />
+        </div>
+        <input type="text" id="co-ward" placeholder="Phường / Xã" required class="auth-input" />
+
+        <label class="form-label">Địa chỉ chi tiết (Số nhà, tên đường) *</label>
+        <input type="text" id="co-street" placeholder="VD: 123 Đường 3/2, P. Xuân Khánh" required class="auth-input" />
+
+        <label class="form-label">Ghi chú đơn hàng (Tùy chọn)</label>
+        <textarea id="co-note" rows="2" placeholder="VD: Đan cước Yonex BG65 lực 10.5kg, giao giờ hành chính..." class="auth-input" style="font-family:inherit; resize:vertical;"></textarea>
+
+        <label class="form-label">Phương thức thanh toán *</label>
+        <div class="payment-options">
+          <div id="opt-cod" class="pay-card active" onclick="selectPaymentMethod('cod')">
+            <input type="radio" name="payMethod" value="cod" checked style="accent-color:var(--accent);" />
+            <span>🚚 Thanh toán COD</span>
+          </div>
+          <div id="opt-qr" class="pay-card" onclick="selectPaymentMethod('banking')">
+            <input type="radio" name="payMethod" value="banking" style="accent-color:var(--accent);" />
+            <span>📱 Quét mã QR</span>
+          </div>
+        </div>
+
+        <!-- Khung mã QR động (chỉ hiện khi chọn Quét mã QR) -->
+        <div id="qr-section" class="qr-preview-box hidden">
+          <div style="font-size:13px; font-weight:700; color:var(--navy);">QUÉT MÃ VIETQR ĐỂ THANH TOÁN</div>
+          <img id="qr-img" src="" alt="Mã QR Thanh Toán" />
+          <div style="font-size:12px; color:var(--text-muted);">
+            Nội dung chuyển khoản: <strong id="qr-content" style="color:var(--accent);">TLB SHOP</strong><br/>
+            Sau khi chuyển khoản, vui lòng bấm nút xác nhận bên dưới.
+          </div>
+        </div>
+
+        <!-- Tổng kết số tiền phải thanh toán -->
+        <div class="summary-box">
+          <div class="summary-line">
+            <span>Tạm tính tiền hàng:</span>
+            <strong id="co-subtotal">0 ₫</strong>
+          </div>
+          <div class="summary-line">
+            <span>Phí vận chuyển:</span>
+            <strong id="co-shipping">30.000 ₫</strong>
+          </div>
+          <div class="summary-total">
+            <span>Số tiền phải thanh toán:</span>
+            <span id="co-grand-total">0 ₫</span>
+          </div>
+        </div>
+
+        <button type="submit" class="checkout-btn" style="margin-top:16px; padding:14px; font-size:16px;">
+          XÁC NHẬN ĐẶT HÀNG
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script src="checkout.js"></script>
+</body>
+</html>

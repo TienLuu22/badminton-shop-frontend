@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trang Quản Trị - TLB Badminton</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="top-bar">
+    <span>HỆ THỐNG QUẢN TRỊ CỬA HÀNG TLB BADMINTON</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">TLB<span> site for ADMIN</span></a>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span id="admin-welcome" style="font-size:13px; font-weight:700; color:var(--navy);"></span>
+        <a href="index.html" class="cart-btn" style="text-decoration:none; background:#1e293b;">← Về trang bán hàng</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Thống kê tổng quan -->
+    <section class="admin-stats">
+      <div class="stat-card">
+        <small>Tổng doanh thu (Đã giao)</small>
+        <div class="stat-val" id="stat-revenue" style="color:var(--accent);">0 ₫</div>
+      </div>
+      <div class="stat-card">
+        <small>Đơn chờ xác nhận</small>
+        <div class="stat-val" id="stat-pending" style="color:#b45309;">0</div>
+      </div>
+      <div class="stat-card">
+        <small>Tổng số đơn hàng</small>
+        <div class="stat-val" id="stat-orders">0</div>
+      </div>
+      <div class="stat-card">
+        <small>Sản phẩm đang bán</small>
+        <div class="stat-val" id="stat-products">0</div>
+      </div>
+    </section>
+
+    <!-- Thanh chuyển Tab -->
+    <div class="admin-tabs">
+      <button type="button" id="tab-btn-orders" class="admin-tab-btn active" onclick="switchAdminTab('orders')">
+        📦 Quản lý Đơn hàng
+      </button>
+      <button type="button" id="tab-btn-products" class="admin-tab-btn" onclick="switchAdminTab('products')">
+        🏸 Quản lý Sản phẩm & Kho (SKU)
+      </button>
+      <button type="button" id="tab-btn-add" class="admin-tab-btn" onclick="switchAdminTab('add')">
+        ➕ Đăng sản phẩm mới
+      </button>
+    </div>
+
+    <!-- TAB 1: QUẢN LÝ ĐƠN HÀNG -->
+    <section id="panel-orders" class="admin-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+        <h2 style="font-size:18px; font-weight:800;">DANH SÁCH ĐƠN HÀNG TOÀN HỆ THỐNG</h2>
+        <select id="admin-order-filter" onchange="renderAdminOrders()" class="auth-input" style="width:auto; margin:0;">
+          <option value="all">Tất cả trạng thái</option>
+          <option value="pending">⏳ Chờ xác nhận</option>
+          <option value="confirmed">✅ Đã xác nhận</option>
+          <option value="shipping">🚚 Đang giao hàng</option>
+          <option value="delivered">🎉 Giao thành công</option>
+          <option value="cancelled">❌ Đã hủy</option>
+        </select>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Mã đơn / Ngày</th>
+              <th>Khách hàng & Địa chỉ</th>
+              <th>Sản phẩm đặt mua</th>
+              <th>Tổng tiền & TT</th>
+              <th>Cập nhật trạng thái</th>
+            </tr>
+          </thead>
+          <tbody id="admin-orders-tbody">
+            <tr><td colspan="5">Đang tải danh sách đơn hàng...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: QUẢN LÝ SẢN PHẨM & TỒN KHO -->
+    <section id="panel-products" class="admin-panel hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h2 style="font-size:18px; font-weight:800;">DANH SÁCH SẢN PHẨM & TỒN KHO SKU</h2>
+        <button type="button" class="checkout-btn" style="width:auto;" onclick="switchAdminTab('add')">+ Thêm sản phẩm</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Ảnh</th>
+              <th>Tên sản phẩm & Thương hiệu</th>
+              <th>Các biến thể SKU / Giá / Tồn kho</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="admin-products-tbody">
+            <tr><td colspan="4">Đang tải danh sách sản phẩm...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: ĐĂNG SẢN PHẨM MỚI -->
+    <section id="panel-add" class="admin-panel hidden">
+      <h2 style="font-size:18px; font-weight:800; margin-bottom:16px;">ĐĂNG SẢN PHẨM MỚI LÊN CỬA HÀNG</h2>
+      <form id="create-product-form" onsubmit="submitNewProduct(event)">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+          <div>
+            <label class="form-label">Tên sản phẩm *</label>
+            <input type="text" id="prod-name" class="auth-input" placeholder="VD: Vợt cầu lông Yonex Astrox 88D Pro" required oninput="autoGenerateSlug(this.value)" />
+          </div>
+          <div>
+            <label class="form-label">Đường dẫn tĩnh (Slug) *</label>
+            <input type="text" id="prod-slug" class="auth-input" placeholder="vot-cau-long-yonex-astrox-88d-pro" required />
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+          <div>
+            <label class="form-label">Thương hiệu *</label>
+            <select id="prod-brand" class="auth-input" required></select>
+          </div>
+          <div>
+            <label class="form-label">Danh mục sản phẩm *</label>
+            <select id="prod-category" class="auth-input" required></select>
+          </div>
+        </div>
+
+        <label class="form-label">Link hình ảnh sản phẩm (Mỗi link 1 dòng)</label>
+        <textarea id="prod-images" rows="2" class="auth-input" placeholder="https://example.com/anh-vot-1.jpg"></textarea>
+
+        <label class="form-label">Mô tả chi tiết sản phẩm</label>
+        <textarea id="prod-desc" rows="3" class="auth-input" placeholder="Mô tả thông số kỹ thuật, điểm cân bằng, độ cứng đũa vợt..."></textarea>
+
+        <div style="margin:14px 0 8px; display:flex; justify-content:space-between; align-items:center;">
+          <label class="form-label" style="margin:0;">Danh sách biến thể (SKU / Giá / Tồn kho) *</label>
+          <button type="button" class="btn-sm" style="background:#1e293b; color:#fff;" onclick="addVariantRow()">+ Thêm phân loại SKU</button>
+        </div>
+        <div id="variants-builder"></div>
+
+        <button type="submit" class="checkout-btn" style="margin-top:18px; padding:14px; font-size:15px;">
+          💾 LƯU & ĐĂNG SẢN PHẨM
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
