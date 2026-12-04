@@ -985,3 +985,85 @@ body {
   font-weight: 700;
   cursor: pointer;
 }
+
+/* ================= FIX RESPONSIVE ĐIỆN THOẠI & TABLET ================= */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+  .top-bar {
+    font-size: 11px;
+    padding: 6px 10px;
+    line-height: 1.4;
+  }
+
+  /* Căn chỉnh lại Header gọn trên 1 hàng vừa khít màn hình */
+  .site-header .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 10px 12px;
+    flex-wrap: nowrap;
+  }
+
+  .site-header .logo {
+    font-size: 16px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Thu gọn nút Đăng nhập & Giỏ hàng để không tràn lề phải */
+  .site-header .header-inner button,
+  .site-header .header-inner a.cart-btn,
+  .site-header .cart-btn {
+    padding: 7px 10px !important;
+    font-size: 12px !important;
+    border-radius: 999px !important;
+    white-space: nowrap !important;
+    width: auto !important;
+    height: auto !important;
+    line-height: 1.2 !important;
+    flex-shrink: 0;
+  }
+
+  /* Thanh menu danh mục: cho phép vuốt ngang mượt mà, không cắt chữ */
+  .main-nav,
+  .category-nav,
+  .site-header nav {
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+    gap: 14px;
+    padding: 8px 12px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .main-nav::-webkit-scrollbar,
+  .category-nav::-webkit-scrollbar,
+  .site-header nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Cân đối lại Banner Hero trên điện thoại */
+  .hero-banner,
+  .hero-section {
+    padding: 28px 16px !important;
+  }
+
+  .hero-banner h1,
+  .hero-section h1 {
+    font-size: 28px !important;
+    line-height: 1.2 !important;
+  }
+
+  /* Lưới sản phẩm 2 cột gọn gàng trên mobile */
+  .products-grid,
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
